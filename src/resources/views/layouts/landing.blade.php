@@ -126,18 +126,25 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- Valores del config para el JavaScript del catálogo -->
+    {{-- El arreglo se arma en @php y se pasa como variable: @json con un
+         arreglo literal de varias líneas no compila bien en Blade
+         (bug conocido de Laravel: genera un PHP sin el ] de cierre y
+         falla con "Unclosed '[' ... does not match ')'"). --}}
+    @php
+        $inmobiliariaJs = [
+            'whatsapp' => config('inmobiliaria.whatsapp'),
+            'mensajeGenerico' => config('inmobiliaria.whatsapp_mensaje_generico'),
+            'estiloTarjeta' => config('inmobiliaria.estilo_tarjeta'),
+            'radioBordes' => config('inmobiliaria.radio_bordes'),
+            'porPagina' => config('inmobiliaria.propiedades_por_pagina'),
+            'orden' => config('inmobiliaria.orden_propiedades'),
+            'mostrarPrecio' => config('inmobiliaria.mostrar_precio'),
+            'moneda' => config('inmobiliaria.moneda'),
+            'ciudades' => config('inmobiliaria.ciudades'),
+        ];
+    @endphp
     <script>
-    window.INMOBILIARIA = @json([
-        'whatsapp' => config('inmobiliaria.whatsapp'),
-        'mensajeGenerico' => config('inmobiliaria.whatsapp_mensaje_generico'),
-        'estiloTarjeta' => config('inmobiliaria.estilo_tarjeta'),
-        'radioBordes' => config('inmobiliaria.radio_bordes'),
-        'porPagina' => config('inmobiliaria.propiedades_por_pagina'),
-        'orden' => config('inmobiliaria.orden_propiedades'),
-        'mostrarPrecio' => config('inmobiliaria.mostrar_precio'),
-        'moneda' => config('inmobiliaria.moneda'),
-        'ciudades' => config('inmobiliaria.ciudades'),
-    ]);
+    window.INMOBILIARIA = @json($inmobiliariaJs);
     </script>
     <script src="js/script.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
