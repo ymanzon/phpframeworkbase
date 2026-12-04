@@ -1,0 +1,52 @@
+# Changelog — rama de integración `integracion-prs`
+
+Esta rama junta en un solo lugar todo lo que va al PR #4
+(`integracion-prs` → `development`). Nada de aquí está fusionado a
+`development` todavía: el PR #4 es el único que se fusiona, y lo hace
+Nacho cuando las pruebas en el servidor pasen. Los cambios se listan
+en el orden en que se agregaron a la rama.
+
+## 2026-12-01 — Integración inicial (commit `b6820a44`)
+
+- **PR #1 (mapa):** ubicación con Leaflet en inmuebles
+  (latitud/longitud/dirección, selector con clic, marcador arrastrable,
+  buscador de dirección, mi ubicación) y mapa del catálogo centrado en
+  la ciudad del filtro.
+- **PR #2 (roles y permisos):** esquema propio sin paquetes, middleware
+  `rol:`/`permiso:`, CRUD de usuarios y roles, rutas protegidas por
+  acción, botones y menú según permiso.
+- **PR #3 (Tier 1):** leads con aviso por correo y Telegram
+  configurables, calculadora hipotecaria, aviso de privacidad y
+  términos reales, buscador por operación/precio/recámaras/orden,
+  fotos Unsplash, botón flotante de WhatsApp.
+- **Extra ya incluido aquí:** permiso `leads.ver` (Administrador y
+  Agente) y rutas de `/leads` con `permiso:leads.ver`.
+- Conflictos entre los tres PR resueltos según
+  `fusion-merge-conflictos.md` (config, rutas, `script.js`).
+
+## 2026-12-02 — Fix Blade `@json` (commit `f151a837`)
+
+- `landing.blade.php`: el arreglo de `window.INMOBILIARIA` se arma en
+  un bloque `@php` y se pasa como variable a `@json($inmobiliariaJs)`.
+  Antes, `@json` con el arreglo literal de varias líneas no compilaba
+  (bug conocido de Laravel) y daba `Unclosed '[' ... does not match
+  ')'` en el servidor.
+
+## 2026-12-04 — Quitar comentario Blade (commit `25bfa50e`)
+
+- `landing.blade.php`: se quitó el comentario Blade que mencionaba
+  `@php`/`@json`; ese comentario se tragaba toda la sección de
+  scripts al compilar (no se veían `INMOBILIARIA`, `script.js`,
+  Leaflet, mapa ni calculadora).
+
+## 2026-12-04 — Botón "Calcular mi crédito" por propiedad (commit `1ea561ed`)
+
+- Ficha de la propiedad (`inmuebles/detail.blade.php`): botón junto al
+  de WhatsApp que baja con desplazamiento suave a la calculadora, ya
+  prellenada con el precio de esa propiedad. Solo aparece si la
+  sección calculadora está activa en config.
+- Tarjeta del catálogo (`public/js/script.js`): botón que abre la ficha
+  de esa propiedad ya en la calculadora
+  (`inmueble/detail/{id}#calculadora`).
+- Estilo `.calc-btn` en verde primario en `public/css/styles.css`
+  (catálogo) y `public/css/details.css` (ficha).
