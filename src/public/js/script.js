@@ -287,6 +287,9 @@ function displayProperties() {
         )}" class="whatsapp-btn" target="_blank">
                             <i class="fab fa-whatsapp"></i> Contactar agente
                         </a>
+                        <a href="inmueble/detail/${property.id}#calculadora" class="calc-btn">
+                            <i class="fas fa-calculator"></i> Calcular mi crédito
+                        </a>
                     </div>
                 `;
         propertiesGrid.appendChild(propertyCard);

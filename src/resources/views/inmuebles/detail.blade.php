@@ -110,6 +110,14 @@
 
             console.log(property);
 
+            // Botón "Calcular mi crédito": solo si la sección calculadora está en la página.
+            const calcBtnHtml = document.getElementById('calculadora')
+                ? `<a href="#calculadora" class="calc-btn" onclick="document.getElementById('calculadora').scrollIntoView({behavior:'smooth'}); return false;">
+                       <i class="fas fa-calculator"></i>
+                       Calcular mi crédito
+                   </a>`
+                : '';
+
             if (!property) {
                 contentDiv.innerHTML = `
                     <div class="error-message">
@@ -253,6 +261,7 @@
                             <i class="fab fa-whatsapp"></i>
                             Contactar Agente
                         </a>
+                        ${calcBtnHtml}
                     </div>
                 </div>
             `;

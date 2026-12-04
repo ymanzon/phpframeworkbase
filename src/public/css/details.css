@@ -368,6 +368,33 @@ nav {
     font-size: 1.2rem;
 }
 
+.calc-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    margin-top: 12px;
+}
+
+.calc-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(23, 63, 53, 0.3);
+    color: white;
+}
+
+.calc-btn i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
 .back-btn {
     display: inline-flex;
     align-items: center;
