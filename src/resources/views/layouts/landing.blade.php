@@ -126,10 +126,6 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- Valores del config para el JavaScript del catálogo -->
-    {{-- El arreglo se arma en @php y se pasa como variable: @json con un
-         arreglo literal de varias líneas no compila bien en Blade
-         (bug conocido de Laravel: genera un PHP sin el ] de cierre y
-         falla con "Unclosed '[' ... does not match ')'"). --}}
     @php
         $inmobiliariaJs = [
             'whatsapp' => config('inmobiliaria.whatsapp'),
