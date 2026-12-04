@@ -29,6 +29,7 @@
     <title>@yield('title', config('inmobiliaria.nombre'))</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     
 
     <link rel="stylesheet" href="css/styles.css">
@@ -92,6 +93,8 @@
      @include('sections.services')
     @endif
 
+    @include('sections.calculadora')
+
     @if(config('inmobiliaria.secciones.contacto'))
     @include('sections.contact')
     @endif
@@ -109,7 +112,7 @@
                     @if(config('inmobiliaria.redes.tiktok'))<a href="https://tiktok.com/@{{ ltrim(config('inmobiliaria.redes.tiktok'), '@') }}" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>@endif
                 </div>
                 @if(config('inmobiliaria.google_maps_embed'))<iframe src="{{ config('inmobiliaria.google_maps_embed') }}" style="border:0;width:100%;height:220px" loading="lazy"></iframe>@endif
-                <p>@if(config('inmobiliaria.aviso_privacidad'))<a href="{{ config('inmobiliaria.aviso_privacidad') }}">Aviso de privacidad</a>@endif @if(config('inmobiliaria.terminos'))<a href="{{ config('inmobiliaria.terminos') }}">T&eacute;rminos</a>@endif</p>
+                <p><a href="{{ route('aviso-privacidad') }}">Aviso de privacidad</a> &middot; <a href="{{ route('terminos') }}">T&eacute;rminos</a></p>
             </div>
             <div class="footer-bottom">
                 <p>&copy; {{ date('Y') }} {{ config('inmobiliaria.nombre') }}. Todos los derechos reservados.</p>
@@ -123,21 +126,35 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- Valores del config para el JavaScript del catálogo -->
+    @php
+        $inmobiliariaJs = [
+            'whatsapp' => config('inmobiliaria.whatsapp'),
+            'mensajeGenerico' => config('inmobiliaria.whatsapp_mensaje_generico'),
+            'estiloTarjeta' => config('inmobiliaria.estilo_tarjeta'),
+            'radioBordes' => config('inmobiliaria.radio_bordes'),
+            'porPagina' => config('inmobiliaria.propiedades_por_pagina'),
+            'orden' => config('inmobiliaria.orden_propiedades'),
+            'mostrarPrecio' => config('inmobiliaria.mostrar_precio'),
+            'moneda' => config('inmobiliaria.moneda'),
+            'ciudades' => config('inmobiliaria.ciudades'),
+        ];
+    @endphp
     <script>
-    window.INMOBILIARIA = @json([
-        'whatsapp' => config('inmobiliaria.whatsapp'),
-        'mensajeGenerico' => config('inmobiliaria.whatsapp_mensaje_generico'),
-        'estiloTarjeta' => config('inmobiliaria.estilo_tarjeta'),
-        'radioBordes' => config('inmobiliaria.radio_bordes'),
-        'porPagina' => config('inmobiliaria.propiedades_por_pagina'),
-        'orden' => config('inmobiliaria.orden_propiedades'),
-        'mostrarPrecio' => config('inmobiliaria.mostrar_precio'),
-        'moneda' => config('inmobiliaria.moneda'),
-    ]);
+    window.INMOBILIARIA = @json($inmobiliariaJs);
     </script>
     <script src="js/script.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/mapa-catalogo.js"></script>
+    <script src="js/calculadora.js"></script>
     
     @stack('scripts')
+
+    {{-- Botón flotante de WhatsApp en toda la página --}}
+    @if(config('inmobiliaria.whatsapp'))
+    <a href="https://wa.me/{{ config('inmobiliaria.whatsapp') }}?text={{ urlencode(config('inmobiliaria.whatsapp_mensaje_generico')) }}" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    @endif
 
 </body>
 </html>
