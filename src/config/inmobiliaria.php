@@ -54,6 +54,13 @@ return [
     'estilo_tarjeta' => 'foto', // foto | clasica | minimal
     'radio_bordes' => '16px', // redondez general de tarjetas y botones ({radio_bordes})
 
+    // --- Tema activo (diseño) ---
+    // 'base' = diseño actual de la plantilla. Cada tema vive en
+    // resources/views/themes/{tema} con sus assets en
+    // public/themes/{tema}; si una vista no existe en el tema, se usa
+    // la base (fallback). Se cambia con INMOBILIARIA_TEMA en .env.
+    'tema' => env('INMOBILIARIA_TEMA', 'base'),
+
     // --- Estructura configurable: encender/apagar y reordenar secciones ---
     // Corresponde a {mostrar_buscador}, {mostrar_servicios}, {mostrar_calculadora},
     // {mostrar_testimonios} y {mostrar_formulario} del brief. El home.blade.php
