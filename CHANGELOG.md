@@ -50,3 +50,23 @@ en el orden en que se agregaron a la rama.
   (`inmueble/detail/{id}#calculadora`).
 - Estilo `.calc-btn` en verde primario en `public/css/styles.css`
   (catálogo) y `public/css/details.css` (ficha).
+
+## 2026-12-09 — Tema minimalista del diseñador (PR #6, commit `4bff1d7c`; PR #5, commit `7146a510`)
+
+- **Sistema de temas:** `config('inmobiliaria.tema')`
+  (`INMOBILIARIA_TEMA` en `.env`, default `base`); las vistas del
+  tema viven en `resources/views/themes/minimalista/` y sus assets
+  en `public/themes/minimalista/`; si una vista no existe en el
+  tema, se usa la base (fallback).
+- **Vistas públicas (PR #5):** inicio, ficha, calculadora y
+  contacto con el diseño minimalista cálido del diseñador; marca
+  por `config()` (sin datos "Habita" fijos); mapas Leaflet,
+  `#calculadora` + botón `.calc-btn`, filtros completos, ciudades
+  sin acento, `inmueble_id` en el formulario de la ficha.
+- **Panel, login y legales (PR #6):** dashboard, inmuebles,
+  leads, usuarios, roles, login, contraseñas, aviso y términos en
+  el estilo del tema (`panel.css`); rutas, campos, `@csrf`,
+  `@can` y permisos sin cambios; el selector de mapa de
+  crear/editar conserva sus ids.
+- El diseñador solo entregó el tema minimalista (inicio y ficha);
+  los temas 2 y 3 y el resto de pantallas quedan pendientes.
