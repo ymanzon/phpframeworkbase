@@ -78,6 +78,18 @@ $.ajax({
                 displayProperties();
             });
         }
+        // Tema minimalista: el filtro de ciudad es un <select>
+        // (#filtroCiudad) en lugar de los botones .filter-btn.
+        const filtroCiudad = document.getElementById("filtroCiudad");
+        if (filtroCiudad) {
+            filtroCiudad.addEventListener("change", (e) => {
+                filtrosCatalogo.ciudad = e.target.value;
+                filterBtns.forEach((btn) =>
+                    btn.classList.toggle("active", btn.dataset.filter === e.target.value)
+                );
+                displayProperties();
+            });
+        }
         const limpiarFiltros = document.getElementById("limpiarFiltros");
         if (limpiarFiltros) {
             limpiarFiltros.addEventListener("click", () => {
@@ -90,6 +102,7 @@ $.ajax({
                 if (filtroPrecioMax) filtroPrecioMax.value = "";
                 if (filtroRecamaras) filtroRecamaras.value = "";
                 if (filtroOrden) filtroOrden.value = filtrosCatalogo.orden;
+                if (filtroCiudad) filtroCiudad.value = "todo";
                 filterBtns.forEach((btn) =>
                     btn.classList.toggle("active", btn.dataset.filter === "todo")
                 );
@@ -119,22 +132,28 @@ const dots = document.querySelectorAll(".dot");
 const contactForm = document.getElementById("contactForm");
 const loginForm = document.getElementById("loginForm");
 
-// Header scroll effect
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-        header.classList.add("scrolled");
-    } else {
-        header.classList.remove("scrolled");
-    }
-});
+// Header scroll effect (el tema minimalista usa #siteHeader y su propio
+// JS de presentación; aquí solo actúa si existe #header).
+if (header) {
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
+        }
+    });
+}
 
-// Mobile menu toggle
-mobileMenuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-    mobileMenuBtn.innerHTML = navLinks.classList.contains("active")
-        ? '<i class="fas fa-times"></i>'
-        : '<i class="fas fa-bars"></i>';
-});
+// Mobile menu toggle (si el layout trae #mobileMenuBtn; el tema
+// minimalista usa #menuToggle con su propio JS).
+if (mobileMenuBtn && navLinks) {
+    mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        mobileMenuBtn.innerHTML = navLinks.classList.contains("active")
+            ? '<i class="fas fa-times"></i>'
+            : '<i class="fas fa-bars"></i>';
+    });
+}
 
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -151,9 +170,9 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
             });
 
             // Close mobile menu if open
-            if (navLinks.classList.contains("active")) {
+            if (navLinks && navLinks.classList.contains("active")) {
                 navLinks.classList.remove("active");
-                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                if (mobileMenuBtn) mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
             }
         }
     });
@@ -236,9 +255,24 @@ function displayProperties() {
         window.actualizarMapaCatalogo(filteredProperties, filtrosCatalogo.ciudad);
     }
 
+    // Tema minimalista: contador y estado vacío del diseño (en lugar
+    // del párrafo genérico) y tarjetas con la maquetación del diseñador.
+    const esTemaMinimalista = cfg.tema === "minimalista";
+    const catalogCount = esTemaMinimalista ? document.getElementById("catalogCount") : null;
+    const emptyProperties = esTemaMinimalista ? document.getElementById("emptyProperties") : null;
+    if (catalogCount) {
+        catalogCount.textContent =
+            filteredProperties.length +
+            (filteredProperties.length === 1 ? " propiedad disponible" : " propiedades disponibles");
+    }
+    if (emptyProperties) {
+        emptyProperties.hidden = filteredProperties.length > 0;
+    }
     if (filteredProperties.length === 0) {
-        propertiesGrid.innerHTML =
-            '<p class="text-center" style="grid-column: 1 / -1; padding: 40px 0;">No hay propiedades que coincidan con los filtros. Prueba quitar alguno.</p>';
+        if (!esTemaMinimalista) {
+            propertiesGrid.innerHTML =
+                '<p class="text-center" style="grid-column: 1 / -1; padding: 40px 0;">No hay propiedades que coincidan con los filtros. Prueba quitar alguno.</p>';
+        }
         return;
     }
     if (cfg.porPagina) {
@@ -249,6 +283,10 @@ function displayProperties() {
     }
 
     filteredProperties.forEach((property) => {
+        if (esTemaMinimalista) {
+            propertiesGrid.appendChild(tarjetaMinimalista(property, cfg));
+            return;
+        }
         const priceHtml =
             cfg.mostrarPrecio === false
                 ? ""
@@ -294,14 +332,80 @@ function displayProperties() {
                 `;
         propertiesGrid.appendChild(propertyCard);
     });
+
+    // Las tarjetas nuevas del tema minimalista también reciben la
+    // animación de entrada del diseño.
+    if (esTemaMinimalista && typeof window.inicializarRevelaciones === "function") {
+        window.inicializarRevelaciones();
+    }
 }
 
-loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    alert("Login functionality would be implemented here.");
-    loginModal.style.display = "none";
-    loginForm.reset();
-});
+// Tarjeta del tema minimalista (diseño Habita): misma maquetación del
+// diseñador, con los campos de la API del sistema (nombre, ciudad,
+// precio, tipo, recámaras, baños, m² de construcción y de terreno,
+// fotos). El botón .calc-btn abre la ficha de esa propiedad ya en la
+// calculadora.
+function tarjetaMinimalista(property, cfg) {
+    const card = document.createElement("article");
+    card.className = "property-card reveal";
+    const precio =
+        "$" + formatNumber(property.price) + (property.type === "Renta" ? " / mes" : "");
+    const precioHtml =
+        cfg.mostrarPrecio === false
+            ? ""
+            : '<div class="property-price">' + precio + "</div>";
+    const meta = [];
+    if (property.beds) {
+        meta.push('<span><i class="bi bi-door-open"></i> ' + property.beds + " rec.</span>");
+    }
+    if (property.baths) {
+        meta.push(
+            '<span><i class="bi bi-droplet"></i> ' +
+                formatNumberwhiouthDecimals(property.baths) +
+                " baños</span>"
+        );
+    }
+    if (property.builds) {
+        meta.push(
+            '<span><i class="bi bi-bounding-box"></i> ' +
+                formatNumber(property.builds) +
+                " m²</span>"
+        );
+    }
+    if (property.area) {
+        meta.push(
+            '<span><i class="bi bi-tree"></i> ' + formatNumber(property.area) + " m² terreno</span>"
+        );
+    }
+    card.innerHTML = `
+        <a class="property-image" href="inmueble/detail/${property.id}" aria-label="Ver ${property.title}">
+            <img src="${fotoUrl(property.image)}" alt="${property.title}" loading="lazy">
+            <span class="property-badge">${property.type}</span>
+        </a>
+        <div class="property-info">
+            <div class="property-location"><i class="bi bi-geo-alt"></i> ${property.location}</div>
+            <h3>${property.title}</h3>
+            ${precioHtml}
+            <div class="property-meta">${meta.join("")}</div>
+            <div class="property-card-footer">
+                <span class="eyebrow">${property.type}</span>
+                <a href="inmueble/detail/${property.id}">Explorar <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+            <a href="inmueble/detail/${property.id}#calculadora" class="calc-btn">
+                <i class="bi bi-calculator"></i> Calcular mi crédito
+            </a>
+        </div>`;
+    return card;
+}
+
+if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Login functionality would be implemented here.");
+        if (loginModal) loginModal.style.display = "none";
+        loginForm.reset();
+    });
+}
 
 function formatNumber(price) {
     const formatter = new Intl.NumberFormat("en-US", {

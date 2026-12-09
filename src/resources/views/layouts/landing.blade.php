@@ -137,6 +137,7 @@
             'mostrarPrecio' => config('inmobiliaria.mostrar_precio'),
             'moneda' => config('inmobiliaria.moneda'),
             'ciudades' => config('inmobiliaria.ciudades'),
+            'tema' => config('inmobiliaria.tema'),
         ];
     @endphp
     <script>
