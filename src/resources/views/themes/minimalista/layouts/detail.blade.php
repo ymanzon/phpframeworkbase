@@ -94,7 +94,7 @@
             <div class="footer-column"><span>CONTACTO</span><a href="mailto:{{ config('inmobiliaria.correo') }}">{{ config('inmobiliaria.correo') }}</a><a href="tel:{{ str_replace(' ', '', config('inmobiliaria.telefono')) }}">{{ config('inmobiliaria.telefono') }}</a><span>{{ config('inmobiliaria.ciudad') }}</span></div>
             <div class="footer-column"><span>SÍGUENOS</span>@if(config('inmobiliaria.redes.instagram'))<a href="https://instagram.com/{{ ltrim(config('inmobiliaria.redes.instagram'), '@') }}" target="_blank" rel="noopener">Instagram <i class="bi bi-arrow-up-right"></i></a>@endif @if(config('inmobiliaria.redes.facebook'))<a href="https://facebook.com{{ config('inmobiliaria.redes.facebook') }}" target="_blank" rel="noopener">Facebook <i class="bi bi-arrow-up-right"></i></a>@endif</div>
         </div>
-        <div class="container footer-bottom"><span>© <span id="currentYear"></span> {{ config('inmobiliaria.nombre') }}. Todos los derechos reservados.</span><a href="{{ url('/') }}#inicio">Volver arriba ↑</a></div>
+        <div class="container footer-bottom"><span>© <span id="currentYear"></span> {{ config('inmobiliaria.nombre') }}. Todos los derechos reservados.</span><span><a href="{{ route('aviso-privacidad') }}">Aviso de privacidad</a> · <a href="{{ route('terminos') }}">Términos y condiciones</a></span><a href="{{ url('/') }}#inicio">Volver arriba ↑</a></div>
     </footer>
 
     {{-- Botón flotante de WhatsApp en toda la página --}}

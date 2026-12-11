@@ -82,3 +82,15 @@ en el orden en que se agregaron a la rama.
   minimalista
   (`resources/views/themes/minimalista/dashboard/index.blade.php`).
 - Hallazgo de la validación en vivo del 2026-12-10/11 (check C9).
+
+## 2026-12-11 — Catálogo con "Ver más", enlaces legales y "Mérida"
+
+- Botón "Ver más propiedades" en el catálogo: antes solo se veían
+  las primeras 9 tarjetas aunque hubiera más inmuebles (el resto
+  solo aparecía con filtros). Cada clic suma otra página y al
+  cambiar filtros regresa a la primera.
+- Enlaces a Aviso de privacidad y Términos en el pie del tema
+  minimalista (inicio y ficha); las rutas ya existían.
+- Las tarjetas muestran "Mérida" con acento (solo visualización;
+  el valor guardado sigue siendo `Merida`).
+- Hallazgos de la validación en vivo del 2026-12-10/11.

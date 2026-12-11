@@ -44,7 +44,7 @@ $.ajax({
                 btn.classList.add("active");
 
                 filtrosCatalogo.ciudad = btn.dataset.filter;
-                displayProperties();
+                aplicarFiltros();
             });
         });
 
@@ -54,28 +54,28 @@ $.ajax({
         if (filtroOperacion) {
             filtroOperacion.addEventListener("change", (e) => {
                 filtrosCatalogo.operacion = e.target.value;
-                displayProperties();
+                aplicarFiltros();
             });
         }
         const filtroPrecioMax = document.getElementById("filtroPrecioMax");
         if (filtroPrecioMax) {
             filtroPrecioMax.addEventListener("input", (e) => {
                 filtrosCatalogo.precioMax = e.target.value;
-                displayProperties();
+                aplicarFiltros();
             });
         }
         const filtroRecamaras = document.getElementById("filtroRecamaras");
         if (filtroRecamaras) {
             filtroRecamaras.addEventListener("change", (e) => {
                 filtrosCatalogo.recamarasMin = e.target.value;
-                displayProperties();
+                aplicarFiltros();
             });
         }
         const filtroOrden = document.getElementById("filtroOrden");
         if (filtroOrden) {
             filtroOrden.addEventListener("change", (e) => {
                 filtrosCatalogo.orden = e.target.value;
-                displayProperties();
+                aplicarFiltros();
             });
         }
         // Tema minimalista: el filtro de ciudad es un <select>
@@ -87,7 +87,7 @@ $.ajax({
                 filterBtns.forEach((btn) =>
                     btn.classList.toggle("active", btn.dataset.filter === e.target.value)
                 );
-                displayProperties();
+                aplicarFiltros();
             });
         }
         const limpiarFiltros = document.getElementById("limpiarFiltros");
@@ -106,7 +106,7 @@ $.ajax({
                 filterBtns.forEach((btn) =>
                     btn.classList.toggle("active", btn.dataset.filter === "todo")
                 );
-                displayProperties();
+                aplicarFiltros();
             });
         }
     },
@@ -201,6 +201,21 @@ const filtrosCatalogo = {
     orden: (window.INMOBILIARIA || {}).orden || "recientes",
 };
 
+// Cuántas tarjetas se muestran: arranca en propiedades_por_pagina y el
+// botón "Ver más propiedades" suma otra página. Al cambiar cualquier
+// filtro vuelve al inicio (aplicarFiltros).
+let limiteCatalogo = null;
+function aplicarFiltros() {
+    limiteCatalogo = null;
+    displayProperties();
+}
+
+// La columna ciudad guarda el valor sin acento (Merida, es el valor del
+// filtro y del enum); al mostrarla se escribe como se lee: Mérida.
+function ciudadVisible(ciudad) {
+    return ciudad === "Merida" ? "Mérida" : ciudad;
+}
+
 // Foto de una propiedad: si ya es una URL (http, ej. Unsplash) se usa tal
 // cual; si es un nombre de archivo, vive en storage/ (subido desde el panel).
 function fotoUrl(foto) {
@@ -214,6 +229,10 @@ function fotoUrl(foto) {
 // página, orden y mostrar/ocultar precio. Sin eso, usa los valores de antes.
 function displayProperties() {
     propertiesGrid.innerHTML = "";
+    const verMasAnterior = document.getElementById("verMasPropiedades");
+    if (verMasAnterior) {
+        verMasAnterior.remove();
+    }
     const cfg = window.INMOBILIARIA || {};
 
     let filteredProperties = properties.filter((property) => {
@@ -275,9 +294,12 @@ function displayProperties() {
         }
         return;
     }
-    if (cfg.porPagina) {
-        filteredProperties = filteredProperties.slice(0, cfg.porPagina);
+    const totalFiltradas = filteredProperties.length;
+    const porPagina = cfg.porPagina || totalFiltradas;
+    if (limiteCatalogo === null) {
+        limiteCatalogo = porPagina;
     }
+    filteredProperties = filteredProperties.slice(0, limiteCatalogo);
     if (cfg.estiloTarjeta) {
         propertiesGrid.classList.add("tarjeta-" + cfg.estiloTarjeta);
     }
@@ -305,9 +327,9 @@ function displayProperties() {
                         ${priceHtml}
                         <h3 class="property-title">${property.title}</h3>
                         <div class="property-location">
-                            <i class="fas fa-map-marker-alt"></i> ${
+                            <i class="fas fa-map-marker-alt"></i> ${ciudadVisible(
                                 property.location
-                            }
+                            )}
                         </div>
                         <div class="property-features" style="font-size:13px">
                             <span><i class="fas fa-building"></i> ${property.floors} Pisos</span>
@@ -332,6 +354,27 @@ function displayProperties() {
                 `;
         propertiesGrid.appendChild(propertyCard);
     });
+
+    // Sin esto, las propiedades que pasan de propiedades_por_pagina no
+    // se podían ver en el catálogo (solo salían con algún filtro).
+    if (totalFiltradas > filteredProperties.length) {
+        const verMas = document.createElement("button");
+        verMas.id = "verMasPropiedades";
+        verMas.type = "button";
+        verMas.className = "filter-reset";
+        verMas.style.cssText = "display:block;margin:24px auto 0;";
+        verMas.textContent =
+            "Ver más propiedades (" +
+            filteredProperties.length +
+            " de " +
+            totalFiltradas +
+            ")";
+        verMas.addEventListener("click", () => {
+            limiteCatalogo += porPagina;
+            displayProperties();
+        });
+        propertiesGrid.after(verMas);
+    }
 
     // Las tarjetas nuevas del tema minimalista también reciben la
     // animación de entrada del diseño.
@@ -383,7 +426,7 @@ function tarjetaMinimalista(property, cfg) {
             <span class="property-badge">${property.type}</span>
         </a>
         <div class="property-info">
-            <div class="property-location"><i class="bi bi-geo-alt"></i> ${property.location}</div>
+            <div class="property-location"><i class="bi bi-geo-alt"></i> ${ciudadVisible(property.location)}</div>
             <h3>${property.title}</h3>
             ${precioHtml}
             <div class="property-meta">${meta.join("")}</div>
