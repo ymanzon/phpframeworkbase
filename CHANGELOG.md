@@ -70,3 +70,15 @@ en el orden en que se agregaron a la rama.
   crear/editar conserva sus ids.
 - El diseñador solo entregó el tema minimalista (inicio y ficha);
   los temas 2 y 3 y el resto de pantallas quedan pendientes.
+
+## 2026-12-11 — Botón "Agregar Nuevo Inmueble" oculto sin permiso
+
+- En "Acciones Rápidas" del dashboard, el botón "Agregar Nuevo
+  Inmueble" ahora va envuelto en `@can('inmuebles.crear')`, igual
+  que en la lista de inmuebles. El rol cliente ya no lo ve (antes
+  lo veía y el servidor respondía 403 al hacer clic).
+- Aplica en el dashboard base
+  (`resources/views/dashboard/index.blade.php`) y en el del tema
+  minimalista
+  (`resources/views/themes/minimalista/dashboard/index.blade.php`).
+- Hallazgo de la validación en vivo del 2026-12-10/11 (check C9).
