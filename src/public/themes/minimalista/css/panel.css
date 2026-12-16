@@ -1,0 +1,654 @@
+/* =====================================================
+   TEMA MINIMALISTA · PANEL / LOGIN / LEGALES
+   Re-tema los componentes Bootstrap del panel con la
+   paleta del tema (styles.css) y viste el armazón del
+   panel, el acceso y las páginas legales.
+   Se carga solo en layouts/dashboard y layouts/landingpage
+   del tema, después de Bootstrap y de styles.css.
+===================================================== */
+
+/* ---------- Variables Bootstrap en paleta del tema ---------- */
+:root {
+  --bs-primary: #9a8060;
+  --bs-primary-rgb: 154, 128, 96;
+  --bs-secondary: #777064;
+  --bs-secondary-rgb: 119, 112, 100;
+  --bs-success: #64845d;
+  --bs-success-rgb: 100, 132, 93;
+  --bs-info: #7a8a99;
+  --bs-info-rgb: 122, 138, 153;
+  --bs-warning: #b98a2f;
+  --bs-warning-rgb: 185, 138, 47;
+  --bs-danger: #b85e53;
+  --bs-danger-rgb: 184, 94, 83;
+  --bs-light: #ebe5da;
+  --bs-light-rgb: 235, 229, 218;
+  --bs-dark: #25231f;
+  --bs-dark-rgb: 37, 35, 31;
+  --bs-body-bg: #f4f0e8;
+  --bs-body-color: #25231f;
+  --bs-body-bg-rgb: 244, 240, 232;
+  --bs-body-color-rgb: 37, 35, 31;
+  --bs-border-color: rgba(55, 49, 39, .16);
+  --bs-border-radius: 3px;
+  --bs-border-radius-sm: 3px;
+  --bs-border-radius-lg: 3px;
+  --bs-font-sans-serif: "DM Sans", Arial, sans-serif;
+  --bs-link-color: #755c40;
+  --bs-link-hover-color: #9a8060;
+  --bs-secondary-color: #777064;
+  --bs-form-invalid-color: #b85e53;
+  --bs-form-invalid-border-color: #b85e53;
+  --bs-form-valid-color: #64845d;
+  --bs-form-valid-border-color: #64845d;
+}
+
+html[data-theme="dark"] {
+  --bs-primary: #b9a181;
+  --bs-primary-rgb: 185, 161, 129;
+  --bs-secondary: #aaa397;
+  --bs-secondary-rgb: 170, 163, 151;
+  --bs-success: #7ba05b;
+  --bs-success-rgb: 123, 160, 91;
+  --bs-info: #8fa3b5;
+  --bs-info-rgb: 143, 163, 181;
+  --bs-warning: #c9a24b;
+  --bs-warning-rgb: 201, 162, 75;
+  --bs-danger: #c97b6e;
+  --bs-danger-rgb: 201, 123, 110;
+  --bs-light: #292a26;
+  --bs-light-rgb: 41, 42, 38;
+  --bs-dark: #f1ede4;
+  --bs-dark-rgb: 241, 237, 228;
+  --bs-body-bg: #191a18;
+  --bs-body-color: #f1ede4;
+  --bs-body-bg-rgb: 25, 26, 24;
+  --bs-body-color-rgb: 241, 237, 228;
+  --bs-border-color: rgba(238, 229, 214, .16);
+  --bs-link-color: #d0b997;
+  --bs-link-hover-color: #b9a181;
+  --bs-secondary-color: #aaa397;
+}
+
+/* ---------- Armazón del panel ---------- */
+.panel-tema {
+  background: var(--bg);
+}
+
+.panel-sidebar {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  color: var(--inverse);
+}
+
+.panel-brand {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(245, 241, 233, .14);
+}
+
+.panel-sidebar .brand-name {
+  color: var(--inverse);
+}
+
+.panel-sidebar .brand-name small {
+  color: var(--accent);
+}
+
+.panel-nav {
+  padding: .75rem 0;
+}
+
+.panel-nav .nav-link {
+  color: rgba(245, 241, 233, .65);
+  padding: .8rem 1.5rem;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  transition: color .3s ease, background .3s ease, border-color .3s ease;
+}
+
+.panel-nav .nav-link:hover {
+  color: var(--inverse);
+  background: rgba(245, 241, 233, .06);
+}
+
+.panel-nav .nav-link.active {
+  color: var(--inverse);
+  background: rgba(154, 128, 96, .2);
+  border-left-color: var(--accent);
+}
+
+.panel-sidebar-footer {
+  margin-top: auto;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid rgba(245, 241, 233, .14);
+}
+
+.panel-sidebar-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: .6rem 0;
+  color: rgba(245, 241, 233, .65);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 14px;
+}
+
+.panel-sidebar-link:hover {
+  color: var(--inverse);
+}
+
+.panel-topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.panel-page-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.panel-topbar-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.panel-user {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.panel-main {
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .panel-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 260px;
+    max-width: 80vw;
+    z-index: 1000;
+    transition: left .3s ease;
+  }
+
+  .panel-sidebar.show {
+    left: 0;
+  }
+
+  .panel-main {
+    padding: 1.25rem;
+  }
+
+  .panel-topbar {
+    padding: .75rem 1.25rem;
+  }
+
+  .panel-page-title {
+    font-size: 19px;
+  }
+
+  .panel-user {
+    display: none;
+  }
+}
+
+/* ---------- Tarjetas, títulos y botones ---------- */
+.panel-tema .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(35, 30, 23, .04);
+}
+
+.panel-tema .card-header {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 1rem 1.25rem;
+}
+
+.panel-tema .card-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.panel-tema .card-body {
+  color: var(--ink);
+}
+
+/* Botón principal del panel (antes gradiente morado) */
+.panel-tema .btn-custom {
+  background: var(--ink);
+  border: none;
+  color: var(--inverse);
+  border-radius: var(--radius);
+  padding: .5rem 1.5rem;
+  transition: all .3s ease;
+}
+
+.panel-tema .btn-custom:hover,
+.panel-tema .btn-custom:focus {
+  background: var(--accent-strong);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+}
+
+/* Tarjeta de bienvenida del dashboard */
+.panel-tema .stats-card {
+  background: var(--ink);
+  color: var(--inverse);
+  border-radius: var(--radius);
+}
+
+.panel-tema .stats-card .card-title,
+.panel-tema .stats-card .card-text,
+.panel-tema .stats-card .lead {
+  color: var(--inverse);
+}
+
+.panel-tema .stats-icon {
+  opacity: .8;
+}
+
+/* Botones Bootstrap en paleta del tema (Bootstrap usa valores
+   literales en sus variantes, no las variables --bs-*) */
+.panel-tema .btn-primary {
+  --bs-btn-bg: var(--accent-strong);
+  --bs-btn-border-color: var(--accent-strong);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-bg: var(--accent-strong);
+  --bs-btn-active-border-color: var(--accent-strong);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+.panel-tema .btn-outline-primary {
+  --bs-btn-color: var(--accent-strong);
+  --bs-btn-border-color: var(--accent-strong);
+  --bs-btn-hover-bg: var(--accent-strong);
+  --bs-btn-hover-border-color: var(--accent-strong);
+  --bs-btn-active-bg: var(--accent-strong);
+  --bs-btn-active-border-color: var(--accent-strong);
+}
+
+.panel-tema .btn-secondary {
+  --bs-btn-bg: var(--surface-2);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-color: var(--ink);
+  --bs-btn-hover-bg: var(--surface-2);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-bg: var(--surface-2);
+  --bs-btn-active-border-color: var(--accent);
+}
+
+.panel-tema .btn-outline-secondary {
+  --bs-btn-color: var(--muted);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: var(--surface-2);
+  --bs-btn-hover-border-color: var(--line);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-bg: var(--surface-2);
+  --bs-btn-active-border-color: var(--line);
+}
+
+.panel-tema .btn-success,
+.panel-tema .btn-outline-success {
+  --bs-btn-bg: #64845d;
+  --bs-btn-border-color: #64845d;
+  --bs-btn-hover-bg: #4f6a49;
+  --bs-btn-hover-border-color: #4f6a49;
+  --bs-btn-active-bg: #4f6a49;
+  --bs-btn-active-border-color: #4f6a49;
+}
+
+.panel-tema .btn-outline-success {
+  --bs-btn-color: #64845d;
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: #fff;
+}
+
+.panel-tema .btn-warning {
+  --bs-btn-bg: #b98a2f;
+  --bs-btn-border-color: #b98a2f;
+  --bs-btn-hover-bg: #9c7425;
+  --bs-btn-hover-border-color: #9c7425;
+  --bs-btn-active-bg: #9c7425;
+  --bs-btn-active-border-color: #9c7425;
+}
+
+.panel-tema .btn-outline-warning {
+  --bs-btn-color: #b98a2f;
+  --bs-btn-border-color: #b98a2f;
+  --bs-btn-hover-bg: #b98a2f;
+  --bs-btn-hover-border-color: #b98a2f;
+  --bs-btn-active-bg: #b98a2f;
+  --bs-btn-active-border-color: #b98a2f;
+}
+
+.panel-tema .btn-danger {
+  --bs-btn-bg: #b85e53;
+  --bs-btn-border-color: #b85e53;
+  --bs-btn-hover-bg: #9e4c43;
+  --bs-btn-hover-border-color: #9e4c43;
+  --bs-btn-active-bg: #9e4c43;
+  --bs-btn-active-border-color: #9e4c43;
+}
+
+.panel-tema .btn-outline-danger {
+  --bs-btn-color: #b85e53;
+  --bs-btn-border-color: #b85e53;
+  --bs-btn-hover-bg: #b85e53;
+  --bs-btn-hover-border-color: #b85e53;
+  --bs-btn-active-bg: #b85e53;
+  --bs-btn-active-border-color: #b85e53;
+}
+
+.panel-tema .btn-info {
+  --bs-btn-bg: #7a8a99;
+  --bs-btn-border-color: #7a8a99;
+  --bs-btn-hover-bg: #66798a;
+  --bs-btn-hover-border-color: #66798a;
+  --bs-btn-active-bg: #66798a;
+  --bs-btn-active-border-color: #66798a;
+}
+
+.panel-tema .btn-outline-info {
+  --bs-btn-color: #7a8a99;
+  --bs-btn-border-color: #7a8a99;
+  --bs-btn-hover-bg: #7a8a99;
+  --bs-btn-hover-border-color: #7a8a99;
+  --bs-btn-active-bg: #7a8a99;
+  --bs-btn-active-border-color: #7a8a99;
+}
+
+.panel-tema .btn {
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+/* Utilidades de fondo que Bootstrap fija con !important */
+.panel-tema .bg-white {
+  background-color: var(--surface) !important;
+}
+
+.panel-tema .bg-light {
+  background-color: var(--surface-2) !important;
+}
+
+/* ---------- Formularios ---------- */
+.panel-tema .form-label {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.panel-tema .form-control,
+.panel-tema .form-select {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: var(--radius);
+}
+
+.panel-tema .form-control:focus,
+.panel-tema .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .25rem rgba(154, 128, 96, .25);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.panel-tema .form-control::placeholder {
+  color: var(--muted);
+  opacity: .65;
+}
+
+.panel-tema .input-group-text {
+  background-color: var(--surface-2);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.panel-tema .form-check-input {
+  border-color: var(--line);
+  background-color: var(--surface);
+}
+
+.panel-tema .form-check-input:checked {
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.panel-tema .form-check-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .25rem rgba(154, 128, 96, .25);
+}
+
+.panel-tema .form-text {
+  color: var(--muted);
+}
+
+/* ---------- Tablas ---------- */
+.panel-tema .table {
+  --bs-table-hover-bg: rgba(154, 128, 96, .06);
+  color: var(--ink);
+}
+
+.panel-tema .table > :not(caption) > * > * {
+  padding: 15px;
+}
+
+.panel-tema .table th {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-tema .table td {
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.panel-tema .table-hover > tbody > tr:hover > * {
+  color: var(--ink);
+}
+
+/* ---------- Insignias, alertas, paginación, modales, toasts ---------- */
+.panel-tema .badge {
+  font-size: 10px;
+  letter-spacing: .04em;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.panel-tema .alert {
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.panel-tema .alert-danger {
+  background: rgba(184, 94, 83, .12);
+  border: 1px solid #b85e53;
+  color: #96463e;
+}
+
+.panel-tema .alert-warning {
+  background: rgba(185, 138, 47, .12);
+  border: 1px solid #b98a2f;
+  color: #8a651f;
+}
+
+.panel-tema .alert-info {
+  background: rgba(154, 128, 96, .12);
+  border: 1px solid var(--accent);
+  color: var(--accent-strong);
+}
+
+.panel-tema .pagination .page-link {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.panel-tema .pagination .page-item.active .page-link {
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+
+.panel-tema .pagination .page-link:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.panel-tema .modal-content {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.panel-tema .modal-header,
+.panel-tema .modal-footer {
+  border-color: var(--line);
+}
+
+.panel-tema .modal-title {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.panel-tema .toast {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.panel-tema .toast-header {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-tema .toast-header.bg-success,
+.panel-tema .toast-header.bg-danger {
+  color: #fff;
+}
+
+.panel-tema .img-thumbnail {
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: var(--radius);
+}
+
+html[data-theme="dark"] .panel-tema .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+html[data-theme="dark"] .panel-tema .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f1ede4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+html[data-theme="dark"] .panel-tema .alert-danger {
+  color: #d99a90;
+}
+
+html[data-theme="dark"] .panel-tema .alert-warning {
+  color: #d9b96a;
+}
+
+/* ---------- Acceso (login / recuperar contraseña) ---------- */
+.auth-tema {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.auth-tema main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.auth-tema .min-vh-100 {
+  min-height: auto !important;
+}
+
+.auth-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.auth-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+}
+
+.auth-footer {
+  border-top: 1px solid var(--line);
+}
+
+.auth-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-block: 18px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.auth-footer a:hover {
+  color: var(--accent-strong);
+}
+
+.panel-tema .main-container {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.panel-tema .welcome-header {
+  background: var(--ink);
+  color: var(--inverse);
+}
+
+.panel-tema .welcome-header h2 {
+  color: var(--inverse);
+  font-family: var(--serif);
+}
+
+.panel-tema .welcome-header p {
+  color: rgba(245, 241, 233, .7);
+}

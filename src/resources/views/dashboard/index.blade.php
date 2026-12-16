@@ -119,12 +119,14 @@
             </div>
             <div class="card-body">
                 <div class="row">
+                    @can('inmuebles.crear')
                     <div class="col-md-6 mb-3">
                         <a href="{{ route('inmuebles.create') }}" class="btn btn-custom w-100 py-3">
                             <i class="fas fa-plus-circle me-2"></i>
                             Agregar Nuevo Inmueble
                         </a>
                     </div>
+                    @endcan
                     <div class="col-md-6 mb-3">
                         <a href="{{ route('inmuebles.index') }}" class="btn btn-outline-primary w-100 py-3">
                             <i class="fas fa-list me-2"></i>

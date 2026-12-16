@@ -31,9 +31,60 @@
                 </div>
             </div>
         </section>
+
+        <!-- Formulario corto de la ficha: guarda el lead con esta propiedad -->
+        @if(config('inmobiliaria.secciones.formulario'))
+        <section class="section" id="contacto-ficha">
+            <div class="container">
+                <div class="section-title">
+                    <h2>¿Te interesa esta propiedad?</h2>
+                    <p>Déjanos tus datos y un asesor te contacta.</p>
+                </div>
+                @if(session('success'))
+                <div class="alert-success" style="max-width: 560px; margin: 0 auto 16px;">{{ session('success') }}</div>
+                @endif
+                <form method="POST" action="{{ route('contacto.enviar') }}" class="contact-form" style="max-width: 560px; margin: 0 auto;">
+                    @csrf
+                    <input type="hidden" name="inmueble_id" value="{{ $id }}">
+                    <input type="hidden" name="origen" value="ficha">
+                    <div class="form-group">
+                        <label for="ficha-nombre">Nombre *</label>
+                        <input type="text" id="ficha-nombre" name="nombre" value="{{ old('nombre') }}" required maxlength="100">
+                        @error('nombre')<small class="form-error">{{ $message }}</small>@enderror
+                    </div>
+                    <div class="form-group">
+                        <label for="ficha-correo">Correo *</label>
+                        <input type="email" id="ficha-correo" name="correo" value="{{ old('correo') }}" required maxlength="150">
+                        @error('correo')<small class="form-error">{{ $message }}</small>@enderror
+                    </div>
+                    <div class="form-group">
+                        <label for="ficha-telefono">Teléfono</label>
+                        <input type="tel" id="ficha-telefono" name="telefono" value="{{ old('telefono') }}" maxlength="30">
+                        @error('telefono')<small class="form-error">{{ $message }}</small>@enderror
+                    </div>
+                    <div class="form-group">
+                        <label for="ficha-mensaje">Mensaje *</label>
+                        <textarea id="ficha-mensaje" name="mensaje" required maxlength="1000">{{ old('mensaje', 'Me interesa esta propiedad. ¿Me pueden dar más información?') }}</textarea>
+                        @error('mensaje')<small class="form-error">{{ $message }}</small>@enderror
+                    </div>
+                    <button type="submit">Enviar mensaje</button>
+                </form>
+                <p class="form-note" style="text-align: center;">Al enviar aceptas nuestro <a href="{{ route('aviso-privacidad') }}">aviso de privacidad</a>.</p>
+            </div>
+        </section>
+        @endif
+
+        {{-- Calculadora hipotecaria con el precio de esta propiedad --}}
+        @include('sections.calculadora')
+@endsection
+
+@section('styles')
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 @endsection
 
 @section('scripts')
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../../js/calculadora.js"></script>
     <script>
 
          // Get property ID from URL
@@ -43,6 +94,13 @@
             return {{ $id }}; // Assuming you pass the property ID from the backend
         }
        
+       // Foto: si ya es una URL (http, ej. Unsplash) se usa tal cual;
+        // si es un nombre de archivo, vive en storage/ (subido desde el panel).
+        function fotoUrl(foto) {
+            if (!foto) return '../fotos/default.jpg';
+            return foto.indexOf('http') === 0 ? foto : '/storage/' + foto;
+        }
+
        function displayPropertyDetail(property) 
        {
             const propertyId = getPropertyIdFromUrl();
@@ -51,6 +109,14 @@
             const breadcrumbTitle = document.getElementById('breadcrumbTitle');
 
             console.log(property);
+
+            // Botón "Calcular mi crédito": solo si la sección calculadora está en la página.
+            const calcBtnHtml = document.getElementById('calculadora')
+                ? `<a href="#calculadora" class="calc-btn" onclick="document.getElementById('calculadora').scrollIntoView({behavior:'smooth'}); return false;">
+                       <i class="fas fa-calculator"></i>
+                       Calcular mi crédito
+                   </a>`
+                : '';
 
             if (!property) {
                 contentDiv.innerHTML = `
@@ -70,13 +136,13 @@
             breadcrumbTitle.textContent = property.nombre;
 
             // Generate image gallery
-            const mainImage = property.fotos && property.fotos.length > 0 ? property.fotos[0] : '../fotos/default.jpg';
+            const mainImage = property.fotos && property.fotos.length > 0 ? fotoUrl(property.fotos[0]) : '../fotos/default.jpg';
             let thumbnailsHtml = '';
             
             if (property.fotos && property.fotos.length > 1) {
                 thumbnailsHtml = property.fotos.map((img, index) => `
                     <div class="thumbnail ${index === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', ${index})">
-                        <img src="/storage/${img}" alt="Vista ${index + 1}">
+                        <img src="${fotoUrl(img)}" alt="Vista ${index + 1}">
                     </div>
                 `).join('');
             }
@@ -109,7 +175,7 @@
                     <div class="property-main">
                         <div class="image-gallery">
                             <div class="main-image">
-                                <img id="mainImage" src="/storage/${mainImage}" alt="${property.nombre}">
+                                <img id="mainImage" src="${mainImage}" alt="${property.nombre}">
                             </div>
                             ${property.fotos && property.fotos.length > 1 ? `
                                 <div class="thumbnail-gallery">
@@ -124,6 +190,16 @@
                                 <p style="color: var(--text-light); line-height: 1.8; font-size: 1.1rem;">
                                     ${ property.descripcion ? stringToHtml(property.descripcion) : 'No hay descripción disponible.'}
                                 </p>
+                            </div>
+                        ` : ''}
+
+                        ${property.latitud && property.longitud ? `
+                            <div class="info-section">
+                                <h3><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+                                <p style="color: var(--text-light); line-height: 1.8;">
+                                    ${ property.direccion ? property.direccion : property.ciudad }
+                                </p>
+                                <div id="mapaDetalle" style="height: 320px; border-radius: 10px;"></div>
                             </div>
                         ` : ''}
                     </div>
@@ -185,9 +261,27 @@
                             <i class="fab fa-whatsapp"></i>
                             Contactar Agente
                         </a>
+                        ${calcBtnHtml}
                     </div>
                 </div>
             `;
+
+            // Mapa de ubicación (el div #mapaDetalle ya existe, se pintó arriba)
+            initDetailMap(property);
+        }
+
+        // Mapa de ubicación en la ficha (Leaflet, solo si hay coordenadas)
+        function initDetailMap(property) {
+            var div = document.getElementById('mapaDetalle');
+            if (!div || typeof L === 'undefined') return;
+            var lat = parseFloat(property.latitud), lng = parseFloat(property.longitud);
+            if (isNaN(lat) || isNaN(lng)) return;
+            var map = L.map('mapaDetalle').setView([lat, lng], 15);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+            L.marker([lat, lng]).addTo(map).bindPopup(property.nombre).openPopup();
         }
 
         // Change main image function
@@ -195,7 +289,7 @@
             const mainImage = document.getElementById('mainImage');
             const thumbnails = document.querySelectorAll('.thumbnail');
             
-            mainImage.src ='/storage/'+ src;
+            mainImage.src = fotoUrl(src);
             
             thumbnails.forEach(thumb => thumb.classList.remove('active'));
             thumbnails[index].classList.add('active');
@@ -227,6 +321,10 @@
                 success: function(request) {
                     //properties = request.data; // Assuming the response is an array of properties
                     displayPropertyDetail( request.data );
+                    // La calculadora de abajo se prellena con este precio.
+                    if (window.prellevarCalculadora) {
+                        window.prellevarCalculadora(request.data.precio);
+                    }
                 },
                 error: function() {
                     document.getElementById('propertyContent').innerHTML = `
