@@ -94,3 +94,13 @@ en el orden en que se agregaron a la rama.
 - Las tarjetas muestran "Mérida" con acento (solo visualización;
   el valor guardado sigue siendo `Merida`).
 - Hallazgos de la validación en vivo del 2026-12-10/11.
+
+## 2026-12-16 — Inmuebles no disponibles ocultos en vistas públicas
+
+- La API pública (`/api/inmuebles`) ahora solo devuelve inmuebles
+  con `disponibilidad` activa (`Inmueble::disponible()`), tanto en
+  el listado como en el detalle por id.
+- Un inmueble no disponible desaparece del catálogo, filtros,
+  contador, mapa y ficha directa; en el panel sigue visible con
+  su etiqueta para reactivarlo o eliminarlo.
+- Detalle reportado por Nacho el 2026-12-16.
