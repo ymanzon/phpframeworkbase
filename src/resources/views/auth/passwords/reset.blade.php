@@ -84,16 +84,6 @@
                             </div>
                         </form>
 
-                        <!-- Demo Credentials -->
-                        <div class="alert alert-info">
-                            <h6 class="alert-heading">
-                                <i class="fas fa-info-circle me-2"></i>
-                                Credenciales de prueba:
-                            </h6>
-                            <p class="mb-1"><strong>Email:</strong> admin@habitatmerida.mx</p>
-                            <p class="mb-0"><strong>Contraseña:</strong> admin123</p>
-                        </div>
-
                         <div class="d-flex justify-content-between mt-3">
                             <div>
                                 <a href="{{ route('home') }}" class="text-muted text-decoration-none">
@@ -159,12 +149,5 @@
             toggleIcon.classList.add('fa-eye');
         }
     }
-
-    // Auto-fill demo credentials
-    $(document).ready(function() {
-        $('.alert-info').on('click', function() {
-            $('#password').val('admin123');
-        });
-    });
 </script>
 @endsection
