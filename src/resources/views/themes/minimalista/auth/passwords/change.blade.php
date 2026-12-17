@@ -157,12 +157,5 @@
             toggleIcon.classList.add('fa-eye');
         }
     }
-
-    // Auto-fill demo credentials
-    $(document).ready(function() {
-        $('.alert-info').on('click', function() {
-            $('#password').val('admin123');
-        });
-    });
 </script>
 @endsection

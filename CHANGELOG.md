@@ -104,3 +104,11 @@ en el orden en que se agregaron a la rama.
   contador, mapa y ficha directa; en el panel sigue visible con
   su etiqueta para reactivarlo o eliminarlo.
 - Detalle reportado por Nacho el 2026-12-16.
+
+## 2026-12-16 — Credenciales demo fuera de las vistas de acceso
+
+- Se quitaron los bloques "Credenciales de prueba" y el
+  autocompletado de la contraseña demo en login y recuperar
+  contraseña, en el tema base y en el minimalista (8 vistas).
+- Las contraseñas demo deben cambiarse en el servidor antes de
+  mostrar la demo a un cliente.
