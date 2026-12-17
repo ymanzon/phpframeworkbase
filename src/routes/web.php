@@ -63,6 +63,7 @@ Route::middleware('auth')->group(function () {
     // ZIP integrado: ya existe el permiso 'leads.ver' (RolesPermisosSeeder).
     Route::get('/leads', [LeadController::class, 'index'])->middleware('permiso:leads.ver')->name('leads.index');
     Route::patch('/leads/{lead}/leido', [LeadController::class, 'marcarLeido'])->middleware('permiso:leads.ver')->name('leads.marcar-leido');
+    Route::delete('/leads/{lead}', [LeadController::class, 'destroy'])->middleware('permiso:leads.ver')->name('leads.destroy');
 
     // Usuarios y roles: gestión con permisos por acción.
     Route::resource('usuarios', UsuarioController::class)
