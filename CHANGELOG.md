@@ -112,3 +112,11 @@ en el orden en que se agregaron a la rama.
   contraseña, en el tema base y en el minimalista (8 vistas).
 - Las contraseñas demo deben cambiarse en el servidor antes de
   mostrar la demo a un cliente.
+
+## 2026-12-16 — Leads: ver mensaje completo y eliminar
+
+- Botón "Ver" en la bandeja de leads: abre el detalle completo
+  (contacto con enlaces de correo, teléfono y WhatsApp, propiedad,
+  origen y mensaje sin recortar), en el tema base y el minimalista.
+- Botón de eliminar lead con confirmación (ruta
+  `DELETE /leads/{lead}`, mismo permiso `leads.ver` de la bandeja).

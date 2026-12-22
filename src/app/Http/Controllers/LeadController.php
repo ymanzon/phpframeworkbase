@@ -44,4 +44,12 @@ class LeadController extends Controller
 
         return back()->with('success', 'Lead marcado como leído.');
     }
+
+    // Elimina un lead de la bandeja (spam o ya atendido).
+    public function destroy(Lead $lead)
+    {
+        $lead->delete();
+
+        return back()->with('success', 'Lead eliminado.');
+    }
 }
