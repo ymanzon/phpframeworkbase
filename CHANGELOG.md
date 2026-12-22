@@ -131,3 +131,6 @@ en el orden en que se agregaron a la rama.
   enlace, en el tema base y el minimalista.
 - La página principal comparte con la foto del hero en vez del logo
   SVG, que Facebook no muestra.
+- En el panel, cada propiedad disponible tiene botón para copiar su
+  enlace público y compartirlo por WhatsApp, para que el agente lo
+  mande en un toque sin abrir la ficha.

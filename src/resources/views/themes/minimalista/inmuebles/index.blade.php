@@ -136,6 +136,19 @@
                                    class="btn btn-outline-info btn-sm">
                                     <i class="fas fa-eye"></i>
                                 </a>
+                                @if($inmueble->disponibilidad)
+                                <button type="button"
+                                        class="btn btn-outline-success btn-sm"
+                                        title="Copiar enlace público para compartir"
+                                        onclick="navigator.clipboard.writeText('{{ route('inmuebles.detail', $inmueble->id) }}'); this.innerHTML='<i class=&quot;fas fa-check&quot;></i>'; setTimeout(() => this.innerHTML='<i class=&quot;fas fa-share-alt&quot;></i>', 1500);">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                                <a href="https://wa.me/?text={{ urlencode($inmueble->nombre . ' ' . route('inmuebles.detail', $inmueble->id)) }}"
+                                   class="btn btn-outline-success btn-sm" target="_blank" rel="noopener"
+                                   title="Compartir por WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                @endif
                                 @can('inmuebles.editar')
                                 <a href="{{ route('inmuebles.edit', $inmueble) }}" 
                                    class="btn btn-outline-warning btn-sm">
