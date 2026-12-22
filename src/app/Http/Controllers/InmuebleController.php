@@ -198,6 +198,13 @@ class InmuebleController extends Controller
 
     public function showDetail($id)
     {
-        return view('inmuebles.detail', compact('id'));
+        // El inmueble se pasa también a la vista para las etiquetas
+        // Open Graph (vista previa al compartir el enlace en Facebook,
+        // WhatsApp, etc.), porque esos robots no ejecutan el JS que
+        // carga la ficha desde la API. Solo si está disponible, igual
+        // que la API pública.
+        $inmueble = Inmueble::disponible()->find($id);
+
+        return view('inmuebles.detail', compact('id', 'inmueble'));
     }
 }
