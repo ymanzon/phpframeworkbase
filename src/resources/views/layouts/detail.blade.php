@@ -8,20 +8,47 @@
     <meta name="author" content="{{ config('inmobiliaria.nombre') }}">
     <meta name="robots" content="index, follow">
     
+    @php
+        // Vista previa al compartir (Facebook, WhatsApp, X): si es la
+        // ficha de un inmueble disponible, título, descripción e imagen
+        // son los de la propiedad; si no, los generales del sitio.
+        $ogTitulo = config('inmobiliaria.seo.titulo');
+        $ogDescripcion = config('inmobiliaria.seo.descripcion');
+        $ogImagen = config('inmobiliaria.hero.imagen');
+        $ogUrl = url()->current();
+        if (!empty($inmueble)) {
+            $precioOg = '$' . number_format($inmueble->precio, 0) . (strtolower($inmueble->tipo) === 'renta' ? '/mes' : '');
+            $ogTitulo = $inmueble->nombre . ' — ' . $precioOg . ' en ' . $inmueble->tipo;
+            $partesOg = [];
+            if ($inmueble->numero_cuartos > 0) $partesOg[] = $inmueble->numero_cuartos . ' recámaras';
+            if ($inmueble->numero_banos > 0) $partesOg[] = rtrim(rtrim(number_format($inmueble->numero_banos, 1), '0'), '.') . ' baños';
+            if ($inmueble->tamano_construccion > 0) $partesOg[] = number_format($inmueble->tamano_construccion, 0) . ' m² de construcción';
+            if ($inmueble->tamano_terreno > 0) $partesOg[] = number_format($inmueble->tamano_terreno, 0) . ' m² de terreno';
+            $ogDescripcion = $inmueble->tipo . ' en ' . $inmueble->ciudad
+                . ($partesOg ? '. ' . implode(', ', $partesOg) : '')
+                . '. ' . \Illuminate\Support\Str::limit($inmueble->descripcion, 140);
+            $fotoOg = $inmueble->fotos[0] ?? null;
+            if ($fotoOg) {
+                $ogImagen = str_starts_with($fotoOg, 'http') ? $fotoOg : url('/storage/' . $fotoOg);
+            }
+        }
+    @endphp
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="{{ config('inmobiliaria.seo.titulo') }}">
-    <meta property="og:description" content="{{ config('inmobiliaria.seo.descripcion') }}">
+    <meta property="og:title" content="{{ $ogTitulo }}">
+    <meta property="og:description" content="{{ $ogDescripcion }}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ config('app.url') }}">
-    <meta property="og:image" content="{{ config('app.url') }}{{ config('inmobiliaria.logo') }}">
-    
+    <meta property="og:url" content="{{ $ogUrl }}">
+    <meta property="og:image" content="{{ $ogImagen }}">
+    <meta property="og:site_name" content="{{ config('inmobiliaria.nombre') }}">
+
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ config('inmobiliaria.seo.titulo') }}">
-    <meta name="twitter:description" content="{{ config('inmobiliaria.seo.descripcion') }}">
-    
+    <meta name="twitter:title" content="{{ $ogTitulo }}">
+    <meta name="twitter:description" content="{{ $ogDescripcion }}">
+    <meta name="twitter:image" content="{{ $ogImagen }}">
+
     <!-- Canonical URL -->
-    <link rel="canonical" href="{{ config('app.url') }}">
+    <link rel="canonical" href="{{ $ogUrl }}">
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/logo.svg">

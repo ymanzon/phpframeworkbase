@@ -262,6 +262,12 @@
                             Contactar Agente
                         </a>
                         ${calcBtnHtml}
+                        <div style="margin-top:16px; text-align:center;">
+                            <div style="font-size:.85rem; color:var(--text-light); margin-bottom:8px;">Compartir esta propiedad</div>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener" class="calc-btn"><i class="fab fa-facebook"></i> Facebook</a>
+                            <a href="https://wa.me/?text=${encodeURIComponent(property.nombre + ' ' + window.location.href)}" target="_blank" rel="noopener" class="calc-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                            <button type="button" class="calc-btn" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Enlace copiado';"><i class="fas fa-link"></i> Copiar enlace</button>
+                        </div>
                     </div>
                 </div>
             `;
