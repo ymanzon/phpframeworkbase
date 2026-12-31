@@ -14,12 +14,13 @@
     <meta property="og:description" content="{{ config('inmobiliaria.seo.descripcion') }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ config('app.url') }}">
-    <meta property="og:image" content="{{ config('app.url') }}{{ config('inmobiliaria.logo') }}">
+    <meta property="og:image" content="{{ config('inmobiliaria.hero.imagen') }}">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ config('inmobiliaria.seo.titulo') }}">
     <meta name="twitter:description" content="{{ config('inmobiliaria.seo.descripcion') }}">
+    <meta name="twitter:image" content="{{ config('inmobiliaria.hero.imagen') }}">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ config('app.url') }}">

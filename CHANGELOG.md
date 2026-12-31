@@ -120,3 +120,17 @@ en el orden en que se agregaron a la rama.
   origen y mensaje sin recortar), en el tema base y el minimalista.
 - Botón de eliminar lead con confirmación (ruta
   `DELETE /leads/{lead}`, mismo permiso `leads.ver` de la bandeja).
+
+## 2026-12-21 — Compartir propiedad con vista previa (Open Graph)
+
+- Al compartir el enlace de una ficha (Facebook, WhatsApp, X) ahora se
+  muestra la foto de la propiedad, su nombre, precio y características
+  (recámaras, baños, m²), generados en el servidor porque esos robots
+  no ejecutan el JavaScript de la ficha.
+- Botones de compartir en la ficha: Facebook, WhatsApp y copiar
+  enlace, en el tema base y el minimalista.
+- La página principal comparte con la foto del hero en vez del logo
+  SVG, que Facebook no muestra.
+- En el panel, cada propiedad disponible tiene botón para copiar su
+  enlace público y compartirlo por WhatsApp, para que el agente lo
+  mande en un toque sin abrir la ficha.

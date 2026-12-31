@@ -291,6 +291,12 @@
                         <i class="bi bi-whatsapp"></i> Consultar por WhatsApp
                     </a>
                     ${calcBtnHtml}
+                    <div style="margin-top:16px; text-align:center;">
+                        <div style="font-size:.85rem; margin-bottom:8px;">Compartir esta propiedad</div>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener" class="button button-outline"><i class="bi bi-facebook"></i> Facebook</a>
+                        <a href="https://wa.me/?text=${encodeURIComponent(property.nombre + ' ' + window.location.href)}" target="_blank" rel="noopener" class="button button-outline"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                        <button type="button" class="button button-outline" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Enlace copiado';"><i class="bi bi-link-45deg"></i> Copiar enlace</button>
+                    </div>
                 </aside>
             </div>
         `;
