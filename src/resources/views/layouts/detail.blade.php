@@ -135,5 +135,6 @@
         <i class="fab fa-whatsapp"></i>
     </a>
     @endif
+    @include('partials.widget-interiacore')
 </body>
 </html>

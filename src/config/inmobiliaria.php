@@ -135,6 +135,16 @@ return [
             'chat_id' => env('TELEGRAM_CHAT_ID', ''),
         ],
     ],
+    // --- Asistente InterIACore (plus opcional) ---
+    // Interruptor del widget de chat: apagado por defecto. Para activarlo
+    // en un cliente: INTERIACORE_WIDGET_ACTIVO=true y su clave pública
+    // (ic_pub_..., la de "Mi bot" en el panel) en el .env. La clave secreta
+    // nunca va en la página. Apagado = la página no carga el script.
+    'interiacore' => [
+        'widget_activo' => filter_var(env('INTERIACORE_WIDGET_ACTIVO', false), FILTER_VALIDATE_BOOLEAN),
+        'widget_clave' => env('INTERIACORE_WIDGET_CLAVE', ''),
+        'widget_url' => env('INTERIACORE_WIDGET_URL', 'https://interiacore.onrender.com/widget.js'),
+    ],
     'direccion' => 'Calle 60 #123 x 45, Centro, Mérida, Yucatán',
     'horario' => 'Lun–Sáb 9:00–19:00',
 
