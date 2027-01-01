@@ -134,5 +134,6 @@
 
     @yield('scripts')
     @stack('scripts')
+    @include('partials.widget-interiacore')
 </body>
 </html>

@@ -158,5 +158,6 @@
     </a>
     @endif
 
+    @include('partials.widget-interiacore')
 </body>
 </html>

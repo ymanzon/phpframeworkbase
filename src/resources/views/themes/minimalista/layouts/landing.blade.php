@@ -221,5 +221,6 @@
     <script src="{{ asset('themes/minimalista/js/presentacion.js') }}"></script>
 
     @stack('scripts')
+    @include('partials.widget-interiacore')
 </body>
 </html>
