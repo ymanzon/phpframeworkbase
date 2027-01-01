@@ -13,6 +13,7 @@ class Lead extends Model
         'telefono',
         'mensaje',
         'inmueble_id',
+        'agente_id',
         'origen',
         'leido',
     ];
@@ -24,5 +25,10 @@ class Lead extends Model
     public function inmueble(): BelongsTo
     {
         return $this->belongsTo(Inmueble::class);
+    }
+
+    public function agente(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'agente_id');
     }
 }

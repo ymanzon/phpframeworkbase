@@ -191,6 +191,16 @@
 
                             <!-- Ciudad -->
                             <div class="mb-3">
+                                    <label for="agente_id" class="form-label">Agente responsable (opcional)</label>
+                                    <select class="form-select" id="agente_id" name="agente_id">
+                                        <option value="">Sin agente (reparto en turno)</option>
+                                        @foreach($agentes ?? [] as $agente)
+                                        <option value="{{ $agente->id }}" {{ old('agente_id', $inmueble->agente_id ?? '') == $agente->id ? 'selected' : '' }}>{{ $agente->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <small class="text-muted">Los prospectos de esta propiedad se asignan a este agente.</small>
+                                </div>
+<div class="mb-3">
                                 <label for="ciudad" class="form-label">Ciudad *</label>
                                 <select class="form-select @error('ciudad') is-invalid @enderror"
                                     id="ciudad"

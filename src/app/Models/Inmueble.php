@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Inmueble extends Model
 {
@@ -24,7 +25,8 @@ class Inmueble extends Model
         'direccion',
         'descripcion',
         'disponibilidad',
-        'tipo'
+        'tipo',
+        'agente_id'
     ];
 
     protected $casts = [
@@ -37,6 +39,12 @@ class Inmueble extends Model
         'latitud' => 'decimal:8',
         'longitud' => 'decimal:8'
     ];
+
+    // Agente captador/responsable de la propiedad (opcional).
+    public function agente(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'agente_id');
+    }
 
     // Accessor para mostrar el precio formateado
     public function getPrecioFormateadoAttribute()

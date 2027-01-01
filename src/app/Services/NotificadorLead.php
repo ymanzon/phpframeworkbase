@@ -37,7 +37,9 @@ class NotificadorLead
 
     protected static function notificarPorCorreo(Lead $lead): void
     {
-        $destino = config('inmobiliaria.correo_leads');
+        // Si hay agente asignado con correo, el aviso va a él;
+        // si no, al correo general de leads.
+        $destino = $lead->agente?->email ?: config('inmobiliaria.correo_leads');
 
         if (empty($destino)) {
             return;
@@ -61,6 +63,7 @@ class NotificadorLead
             . 'Telefono: ' . ($lead->telefono ?: '-') . "\n"
             . 'Correo: ' . $lead->correo . "\n"
             . 'Propiedad: ' . $propiedad . "\n"
+            . 'Agente asignado: ' . ($lead->agente?->name ?: 'Sin asignar') . "\n"
             . 'Mensaje: ' . $lead->mensaje;
 
         Http::timeout(5)->post(
