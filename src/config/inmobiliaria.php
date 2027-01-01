@@ -126,6 +126,9 @@ return [
     // por coma): 'correo' y/o 'telegram'. WhatsApp queda para después:
     // NotificadorLead ya tiene el método notificarPorWhatsapp() listo.
     'leads' => [
+        // Asignación de prospectos: 'propiedad' (agente del inmueble o
+        // round robin), 'round_robin' o 'ninguna'. Ver AsignadorLead.
+        'asignacion' => env('LEADS_ASIGNACION', 'propiedad'),
         'canales' => array_filter(array_map('trim', explode(',', env('LEAD_CANALES', 'correo')))),
         'telegram' => [
             'token' => env('TELEGRAM_BOT_TOKEN', ''),

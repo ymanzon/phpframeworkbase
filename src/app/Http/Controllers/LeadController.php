@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lead;
+use App\Models\User;
+use App\Services\AsignadorLead;
 use App\Services\NotificadorLead;
 use Illuminate\Http\Request;
 
@@ -24,6 +26,7 @@ class LeadController extends Controller
 
         $lead = Lead::create($data);
 
+        AsignadorLead::asignar($lead);
         NotificadorLead::enviar($lead);
 
         return back()->with('success', 'Gracias por escribirnos, ' . $lead->nombre . '. Te contactaremos pronto.');
@@ -32,9 +35,25 @@ class LeadController extends Controller
     // Panel: bandeja de leads, los más recientes primero.
     public function index()
     {
-        $leads = Lead::with('inmueble')->latest()->paginate(20);
+        $leads = Lead::with(['inmueble', 'agente'])->latest()->paginate(20);
+        $agentes = User::whereHas('roles', fn ($q) => $q->whereIn('nombre', ['agente', 'administrador']))
+            ->orderBy('name')->get();
 
-        return view('leads.index', compact('leads'));
+        return view('leads.index', compact('leads', 'agentes'));
+    }
+
+    // Reasigna el lead a otro agente (solo administrador, ver ruta).
+    public function reasignar(Request $request, Lead $lead)
+    {
+        abort_unless($request->user()?->esAdministrador(), 403);
+
+        $data = $request->validate([
+            'agente_id' => 'nullable|exists:users,id',
+        ]);
+
+        $lead->update(['agente_id' => $data['agente_id'] ?? null]);
+
+        return back()->with('success', 'Lead reasignado.');
     }
 
     // Marca un lead como leído.

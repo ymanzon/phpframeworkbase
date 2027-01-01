@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inmueble;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -31,7 +32,14 @@ class InmuebleController extends Controller
 
     public function create()
     {
-        return view('inmuebles.create');
+        return view('inmuebles.create', ['agentes' => $this->agentes()]);
+    }
+
+    // Usuarios que pueden ser agente responsable de un inmueble.
+    protected function agentes()
+    {
+        return User::whereHas('roles', fn ($q) => $q->whereIn('nombre', ['agente', 'administrador']))
+            ->orderBy('name')->get();
     }
 
     public function store(Request $request)
@@ -51,6 +59,7 @@ class InmuebleController extends Controller
             'descripcion' => 'required|string',
             'disponibilidad' => 'sometimes|boolean',
             'tipo' => 'required|in:Renta,Venta',
+            'agente_id' => 'nullable|exists:users,id',
             'fotos' => 'required|array|max:10|min:1',
             'fotos.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048'
         ], [
@@ -72,6 +81,7 @@ class InmuebleController extends Controller
 
         $data = $request->all();
         $data['disponibilidad'] = $request->has('disponibilidad');
+        $data['agente_id'] = $request->input('agente_id') ?: null;
 
         // Procesar fotos
         if ($request->hasFile('fotos')) {
@@ -96,7 +106,7 @@ class InmuebleController extends Controller
 
     public function edit(Inmueble $inmueble)
     {
-        return view('inmuebles.edit', compact('inmueble'));
+        return view('inmuebles.edit', ['inmueble' => $inmueble, 'agentes' => $this->agentes()]);
     }
 
     public function update(Request $request, Inmueble $inmueble)
@@ -116,6 +126,7 @@ class InmuebleController extends Controller
             'descripcion' => 'required|string',
             'disponibilidad' => 'sometimes|boolean',
             'tipo' => 'required|in:Renta,Venta',
+            'agente_id' => 'nullable|exists:users,id',
             'fotos' => 'nullable|array|max:10',
             'fotos.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048'
         ],
@@ -138,6 +149,7 @@ class InmuebleController extends Controller
 
         $data = $request->all();
         $data['disponibilidad'] = $request->has('disponibilidad');
+        $data['agente_id'] = $request->input('agente_id') ?: null;
 
         // Procesar nuevas fotos
         if ($request->hasFile('fotos')) {

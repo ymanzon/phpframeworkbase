@@ -27,6 +27,7 @@
                                 <th>Nombre</th>
                                 <th>Contacto</th>
                                 <th>Propiedad</th>
+                                <th>Agente asignado</th>
                                 <th>Mensaje</th>
                                 <th>Estado</th>
                                 <th class="text-end">Acciones</th>
@@ -42,6 +43,21 @@
                                     @if($lead->telefono)<br><small class="text-muted">{{ $lead->telefono }}</small>@endif
                                 </td>
                                 <td>{{ $lead->inmueble ? $lead->inmueble->nombre : '—' }}</td>
+                                <td>
+                                    {{ $lead->agente?->name ?: 'Sin asignar' }}
+                                    @if(auth()->user()?->esAdministrador())
+                                    <form method="POST" action="{{ route('leads.reasignar', $lead) }}" class="mt-1">
+                                        @csrf
+                                        @method('PATCH')
+                                        <select name="agente_id" class="form-select form-select-sm" onchange="this.form.submit()" title="Reasignar agente">
+                                            <option value="">Sin asignar</option>
+                                            @foreach($agentes as $agente)
+                                            <option value="{{ $agente->id }}" @selected($lead->agente_id === $agente->id)>{{ $agente->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </form>
+                                    @endif
+                                </td>
                                 <td>{{ \Illuminate\Support\Str::limit($lead->mensaje, 80) }}</td>
                                 <td>
                                     @if($lead->leido)
@@ -76,7 +92,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-4">Aún no hay leads. Cuando alguien llene el formulario de contacto, aparecerá aquí.</td>
+                                <td colspan="8" class="text-center text-muted py-4">Aún no hay leads. Cuando alguien llene el formulario de contacto, aparecerá aquí.</td>
                             </tr>
                             @endforelse
                         </tbody>
